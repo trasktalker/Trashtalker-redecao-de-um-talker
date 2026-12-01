@@ -19,8 +19,14 @@ body.lm { overflow-x: clip; }
 .lm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
 .lm-hero-copy { min-width: 0; }
 .lm-hero .lm-giant { font-size: clamp(2.8rem, 9vw, 7.5rem); margin-bottom: 2rem; }
-.lm-line { display: block; overflow: hidden; padding-bottom: .1em; }
-.lm-accent { color: var(--primary); }
+.lm-line { display: block; padding-bottom: .1em; }
+/* "jogue": espaço extra embaixo para o rabinho do j e do g não invadir o destaque, e desenhado
+   por cima (a seleção da linha de baixo sobe além do bloco laranja e cobriria o rabinho) */
+.lm-line:not(.lm-accent) { padding-bottom: .2em; position: relative; }
+/* Visual de "texto selecionado" fixo (mesmas cores do ::selection do app.css) */
+.lm-accent { width: fit-content; background: var(--primary); color: var(--on-action); }
+/* Se selecionar esse trecho, inverte de novo, senão ficaria cor sobre a mesma cor */
+.lm-accent::selection, .lm-accent ::selection { background: var(--on-action); color: var(--primary); }
 .lm-char { display: inline-block; will-change: transform; }
 .lm-hero-actions { justify-content: flex-start; flex-wrap: wrap; }
 .lm-hero-art { max-width: 420px; width: 100%; justify-self: center; }
@@ -67,6 +73,8 @@ body.lm { overflow-x: clip; }
 .lm-step p { color: var(--muted-foreground); font-size: 1.15rem; margin: 0; max-width: 30rem; }
 
 /* Estados iniciais (só com JS) */
+/* Sem kerning: letras separadas e texto puro (depois da animação) ficam com a mesma largura */
+.js-motion .lm-line { overflow: hidden; font-kerning: none; }
 .js-motion .lm-char { transform: translateY(110%); }
 .js-motion .lm-hero-actions, .js-motion .lm-hero-art { opacity: 0; }
 .js-motion .lm-word { opacity: .15; }

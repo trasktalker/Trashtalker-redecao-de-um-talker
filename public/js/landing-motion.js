@@ -25,8 +25,10 @@
   });
 
   // Hero: letras sobem por máscara
+  var splitLines = [];
   document.querySelectorAll("[data-split]").forEach(function (line) {
     var text = line.textContent;
+    splitLines.push({ line: line, text: text });
     line.textContent = "";
     text.split("").forEach(function (c) {
       var s = document.createElement("span");
@@ -35,7 +37,15 @@
       line.appendChild(s);
     });
   });
-  gsap.timeline({ defaults: { ease: "power4.out" } })
+  // No fim, cada linha volta a ser texto puro e sem máscara: com uma caixa por
+  // letra, a seleção do mouse deixa frestas entre elas no destaque.
+  function unsplit() {
+    splitLines.forEach(function (l) {
+      l.line.textContent = l.text;
+      l.line.style.overflow = "visible";
+    });
+  }
+  gsap.timeline({ defaults: { ease: "power4.out" }, onComplete: unsplit })
     .to(".lm-char", { y: 0, duration: 1.1, stagger: 0.035 })
     .to(".lm-hero-actions", { opacity: 1, y: 0, duration: 0.8 }, "-=0.5")
     .to(".lm-hero-art", { opacity: 1, duration: 1 }, "-=0.8");
