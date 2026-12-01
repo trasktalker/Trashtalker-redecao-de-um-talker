@@ -21,12 +21,18 @@ body.lm { overflow-x: clip; }
 .lm-hero .lm-giant { font-size: clamp(2.8rem, 9vw, 7.5rem); margin-bottom: 2rem; }
 .lm-line { display: block; padding-bottom: .1em; }
 /* "jogue": espaço extra embaixo para o rabinho do j e do g não invadir o destaque, e desenhado
-   por cima (a seleção da linha de baixo sobe além do bloco laranja e cobriria o rabinho) */
-.lm-line:not(.lm-accent) { padding-bottom: .2em; position: relative; }
-/* Visual de "texto selecionado" fixo (mesmas cores do ::selection do app.css) */
-.lm-accent { width: fit-content; background: var(--primary); color: var(--on-action); }
-/* Se selecionar esse trecho, inverte de novo, senão ficaria cor sobre a mesma cor */
-.lm-accent::selection, .lm-accent ::selection { background: var(--on-action); color: var(--primary); }
+   por cima. padding-left: o rabinho do j passa da margem esquerda; empurra para alinhar
+   com a borda das caixas de destaque (e não ser cortado pelo overflow da animação) */
+.lm-line:not(.lm-accent) { padding-bottom: .2em; padding-left: .06em; position: relative; }
+/* Visual de "texto selecionado" fixo (mesmas cores do ::selection do app.css).
+   line-height normal: a caixa fica com a altura da fonte, a mesma área que o navegador
+   pinta na seleção, então selecionar não "vaza" acima/abaixo da caixa */
+.lm-accent { width: fit-content; line-height: normal; padding-bottom: 0; background: var(--primary); color: var(--on-action); }
+/* Se selecionar esse trecho, inverte de novo, senão ficaria cor sobre a mesma cor.
+   --foreground: escuro no tema claro, creme no escuro (nunca igual ao fundo da página) */
+.lm-accent::selection, .lm-accent ::selection { background: var(--foreground); color: var(--primary); }
+/* Tema escuro: amarelo da marca com texto escuro (destaca do fundo marrom e do laranja da caixa) */
+html.dark .lm-accent::selection, html.dark .lm-accent ::selection { background: #f7d834; color: #2d1d1a; }
 .lm-char { display: inline-block; will-change: transform; }
 .lm-hero-actions { justify-content: flex-start; flex-wrap: wrap; }
 .lm-hero-art { max-width: 420px; width: 100%; justify-self: center; }
