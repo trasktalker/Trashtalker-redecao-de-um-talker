@@ -55,3 +55,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+// Tema de Natal: true liga em todo o site; ?xmas=0 desliga para teste.
+var XMAS_THEME = true;
+if (XMAS_THEME && !/[?&]xmas=0/.test(location.search)) {
+  var xmasScript = document.createElement('script'); xmasScript.src = '/js/xmas.js'; xmasScript.defer = true; document.head.appendChild(xmasScript);
+}
