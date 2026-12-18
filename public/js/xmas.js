@@ -1,5 +1,6 @@
 // Tema de Natal: overlay decorativo, não interativo. Ativado pela flag XMAS_THEME em theme.js.
 (function () {
+  if (!document.body) return document.addEventListener('DOMContentLoaded', arguments.callee);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var css = document.createElement('style');
   css.textContent =
